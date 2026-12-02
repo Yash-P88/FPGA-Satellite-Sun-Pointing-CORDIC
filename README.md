@@ -80,7 +80,7 @@ A visibility threshold is used to determine whether the filtered sensor magnitud
 The configured visibility threshold is:
 
 $$
-VIS\_THRESH=400\text{ LSB}
+\mathrm{VIS\_THRESH} = 400\ \mathrm{LSB}
 $$
 
 This prevents insufficient sensor signals from being treated as valid Sun measurements.
