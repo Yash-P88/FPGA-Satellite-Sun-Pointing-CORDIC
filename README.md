@@ -67,9 +67,9 @@ A four-sample moving average filter is implemented to reduce variations in the s
 
 For an input sequence x[n], the filtered output is:
 
-\[
+$$
 y[n]=\frac{1}{4}\sum_{k=0}^{3}x[n-k]
-\]
+$$
 
 The filter uses a window length of four samples. The first three outputs are considered invalid until the filter window is filled.
 
@@ -79,9 +79,9 @@ A visibility threshold is used to determine whether the filtered sensor magnitud
 
 The configured visibility threshold is:
 
-\[
+$$
 VIS\_THRESH=400\text{ LSB}
-\]
+$$
 
 This prevents insufficient sensor signals from being treated as valid Sun measurements.
 
@@ -110,9 +110,9 @@ The estimated angular error is supplied to a feedback controller, which determin
 
 The controller uses a correction factor:
 
-\[
+$$
 \alpha=0.25
-\]
+$$
 
 The initial panel angle is configured to 0°, and the locking threshold is configured to 1°.
 
@@ -152,7 +152,22 @@ The concepts demonstrated in this project are relevant to:
 
 This project is an FPGA-based educational prototype and does not represent a complete flight-qualified satellite attitude-control system.
 
-## 8. Future Scope
+## 8. Interactive Visual Demonstration
+
+An interactive web-based visualisation has been developed to demonstrate the operation of the satellite sun-pointing system. It provides a graphical representation of the system's behaviour across different sensor scenarios.
+
+The visual demonstration includes:
+
+- **Satellite Pointing Animation:** Visual representation of the Sun direction and solar-panel orientation as the controller operates.
+- **Scenario Selection:** Ability to explore all eight predefined sensor scenarios.
+- **Real-Time Playback:** Step-by-step playback of sensor samples to observe the system's response.
+- **Angle Estimation Plots:** Graphical comparison of the actual Sun angle and the CORDIC-estimated angle.
+- **Controller Response:** Visualisation of angular error, panel correction and alignment status.
+- **Sensor Magnitude Monitoring:** Observation of filtered sensor magnitude relative to the Sun visibility threshold.
+
+The website serves as a visual companion to the FPGA implementation, making the internal processing stages, angle estimation and feedback-control behaviour easier to understand and analyse.
+
+## 9. Future Scope
 
 Potential improvements and extensions include:
 
@@ -163,6 +178,6 @@ Potential improvements and extensions include:
 - Integration with additional attitude-estimation sensors.
 - Hardware-in-the-loop implementation.
 
-## 9. Author
+## 10. Author
 
 **Yash 47**
